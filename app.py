@@ -438,8 +438,9 @@ def navigate_portal(portal, page):
     st.rerun()
 
 
+
 def go_back(portal, home_page):
-    """Return to the previous in-app page without touching browser history."""
+    """Return to the previous in-app page safely."""
     history_key = f"{portal}_history"
     nav_key = f"{portal}_navigation"
     page_key = f"{portal}_page"
@@ -452,10 +453,11 @@ def go_back(portal, home_page):
     else:
         previous = home_page
 
+    st.session_state[history_key] = history
     st.session_state[nav_key] = previous
     st.session_state[page_key] = previous
     st.session_state[last_key] = previous
-    st.rerun()
+
 
 
 def exit_portal():
@@ -482,14 +484,16 @@ def render_portal_nav(portal, current_page, home_page):
 
     b1, b2, b3, spacer = st.columns([1.1, 1.1, 1.2, 4.6])
 
+   
     with b1:
-        if st.button(
-            "← Back",
-            key=f"{portal}_top_back",
-            use_container_width=True,
-            disabled=(current_page == home_page and not history)
-        ):
-            go_back(portal, home_page)
+        st.button(
+        "← Back",
+        key=f"{portal}_top_back",
+        use_container_width=True,
+        disabled=(current_page == home_page and not history),
+        on_click=go_back,
+        args=(portal, home_page)
+    )
 
     with b2:
         if st.button(
