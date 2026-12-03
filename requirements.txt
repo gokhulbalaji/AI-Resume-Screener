@@ -1,4 +1,22 @@
+
 streamlit
+pandas
+numpy
 pymupdf
 python-docx
+
+# NLP and multilingual
 spacy
+langdetect
+deep-translator
+
+# Machine learning and embeddings
+sentence-transformers
+scikit-learn
+torch
+
+# Vector database
+faiss-cpu
+
+# Gemini AI
+google-genai
